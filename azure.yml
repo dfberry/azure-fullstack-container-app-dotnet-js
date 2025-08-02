@@ -1,0 +1,10 @@
+name: container-full-stack
+services:
+  - name: server
+    project: ./src/server
+    language: javascript
+    host: containerapp
+  - name: client
+    project: ./src/client
+    language: javascript
+    host: containerapp
