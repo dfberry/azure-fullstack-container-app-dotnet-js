@@ -77,7 +77,7 @@ module containerAppsEnvironment 'br/public:avm/res/app/managed-environment:0.8.0
 }
 
 module clientContainerApp 'br/public:avm/res/app/container-app:0.9.0' = {
-  name: 'client-container-apps-app'
+  name: 'client'
   params: {
     name: 'container-app-${resourceToken}'
     environmentResourceId: containerAppsEnvironment.outputs.resourceId
@@ -129,7 +129,7 @@ module clientContainerApp 'br/public:avm/res/app/container-app:0.9.0' = {
 }
 
 module serverContainerApp 'br/public:avm/res/app/container-app:0.9.0' = {
-  name: 'server-container-apps-app'
+  name: 'server'
   params: {
     name: 'container-app-${resourceToken}'
     environmentResourceId: containerAppsEnvironment.outputs.resourceId
@@ -203,13 +203,13 @@ module serverContainerApp 'br/public:avm/res/app/container-app:0.9.0' = {
 module searchService 'br/public:avm/res/search/search-service:0.11.0' = {
   name: 'searchServiceDeployment'
   params: {
-    name: 'search-service'
+    name: 'search-service${resourceToken}'
     sku: 'basic'
     tags: union(tags, { 'azd-service-name': 'server' })
       managedIdentities: {
       systemAssigned: true
       userAssignedResourceIds: [
-        '<managedIdentityResourceId>'
+        managedIdentity.outputs.resourceId
       ]
     }
     roleAssignments: [
